@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surabaya Smart City</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!--icons-->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!--Menu-->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo">
+        <i data-feather="globe"></i>
+        Surabaya Smart City
+      </a>
+      <div class="navbar-menu" id="navbarMenu">
+        <div class="nav-item">
+          <a href="index.html">Home</a>
+        </div>
+        <div class="nav-item dropdown">
+          <a href="form.html"
+            >Layanan Publik <i class="fas fa-chevron-down dropdown-icon"></i
+          ></a>
+          <div class="dropdown-content">
+            <a href="laporan.html">Laporan</a>
+            <a href="detail-laporan.html">Detail Laporan</a>
+            <div class="submenu">
+              <a href="#">Lihat Detail <i class="fas fa-chevron-right"></i></a>
+              <div class="submenu-content">
+                <a href="lihat-detail.html?type=before">Before</a>
+                <a href="lihat-detail.html?type=inprogress">In Progress</a>
+                <a href="lihat-detail.html?type=after">After</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a href="blog.html"
+            >Suara Kita <i class="fas fa-chevron-down dropdown-icon"></i
+          ></a>
+          <div class="dropdown-content">
+            <a href="suara-masuk.html">Suara Masuk</a>
+            <a href="blog-suara.html">Blog Suara</a>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a href="kontak.html"
+            >Contact <i class="fas fa-chevron-down dropdown-icon"></i
+          ></a>
+          <div class="dropdown-content">
+            <a href="message.html">Message</a>
+            <a href="mailto:contact@surabayasmartcity.com">Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-extra">
+        <a href="#" id="menu"> <i data-feather="menu"></i></a>
+      </div>
+      <button class="login-button" id="navbarLoginBtn">Login</button>
+      <button class="logout-button" id="navbarLogoutBtn" style="display: none">
+        Logout
+      </button>
+    </nav>
+
+    <!-- Sign in Start-->
+    <!-- Login/Signup Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">Log In</h2>
+        <form id="authForm" onsubmit="handleAuth(event)">
+          <!-- Sign Up Fields (Hidden by Default) -->
+          <div id="signupFields" style="display: none">
+            <input type="text" id="name" placeholder="Full Name" />
+            <input type="text" id="username" placeholder="Username" />
+          </div>
+          <!-- Common Fields -->
+          <input type="email" id="email" placeholder="Email" required />
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required
+          />
+          <!-- Confirm Password (Hidden in Login Mode) -->
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+            style="display: none"
+          />
+          <!-- Submit Button -->
+          <button type="submit" class="btn primary-btn" id="submitButton">
+            Log In
+          </button>
+          <!-- Toggle Between Login/Signup -->
+          <button
+            type="button"
+            class="btn secondary-btn"
+            onclick="toggleMode()"
+          >
+            Switch to Sign Up
+          </button>
+        </form>
+      </div>
+    </div>
+    <!-- Sign in end -->
+
+    <!-- Halaman 1 Start -->
+    <section class="parallax-home">
+      <h1>Selamat Datang di Masa Depan Surabaya</h1>
+    </section>
+    <!-- Halaman 1 End -->
+
+    <!-- Halaman 2 Start -->
+    <section id="kedua" class="kedua">
+      <div class="container">
+        <nav class="kedua-menu">
+          <a href="#" class="active" data-slide="0">Mobile First</a>
+          <a href="#" data-slide="1">Data Driven</a>
+          <a href="#" data-slide="2">Digital Xperience</a>
+          <a href="#" data-slide="3">Smart Synergy</a>
+        </nav>
+
+        <div class="slider-container">
+          <div class="slider-wrapper">
+            <!-- Slide 1 - Mobile First -->
+            <div class="slide active">
+              <div class="content">
+                <div class="kedua-img">
+                  <img src="img/phone.png" alt="Mobile First" />
+                </div>
+                <div class="tulisan">
+                  <h2>Mobile First</h2>
+                  <p>
+                    Semangat integrasi dan akses mudah, kami mengembangkan
+                    layanan digital ramah ponsel untuk semua warga.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 - Data Driven -->
+            <div class="slide">
+              <div class="content">
+                <div class="kedua-img">
+                  <img src="img/data.png" alt="Data Driven" />
+                </div>
+                <div class="tulisan">
+                  <h2>Data Driven</h2>
+                  <p>
+                    Keputusan berbasis data untuk pelayanan yang lebih tepat
+                    sasaran dan efisien.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 - Digital Xperience -->
+            <div class="slide">
+              <div class="content">
+                <div class="kedua-img">
+                  <img src="img/digital.png" alt="Digital Xperience" />
+                </div>
+                <div class="tulisan">
+                  <h2>Digital Xperience</h2>
+                  <p>
+                    Memberikan pengalaman digital yang menyenangkan dan mudah
+                    digunakan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4 - Smart Synergy -->
+            <div class="slide">
+              <div class="content">
+                <div class="kedua-img">
+                  <img src="img/smart.png" alt="Smart Synergy" />
+                </div>
+                <div class="tulisan">
+                  <h2>Smart Synergy</h2>
+                  <p>
+                    Kolaborasi cerdas untuk menciptakan solusi terbaik bagi
+                    masyarakat.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-nav">
+          <div class="indicator">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Halaman 2 End -->
+
+    <!-- Halaman 3 Start -->
+    <section class="video-section">
+      <div class="container">
+        <h2 class="section-heading">
+          Mari bersama mewujudkan Surabaya yang lebih baik!
+        </h2>
+        <div class="video-carousel">
+          <div class="video-track">
+            <!-- Video 3 (kiri) -->
+            <div class="video-slide left-slide">
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/VLsNfipXv5Q"
+                  frameborder="0"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+
+            <!-- Video 1 (tengah aktif) -->
+            <div class="video-slide center-slide active">
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/-h03ELxWw7Y"
+                  frameborder="0"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+
+            <!-- Video 2 (kanan) -->
+            <div class="video-slide right-slide">
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/x7lFgKEANs8"
+                  frameborder="0"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-nav">
+            <button class="nav-arrow prev-arrow">❮</button>
+            <div class="carousel-titiks">
+              <span class="titik active" data-index="0"></span>
+              <span class="titik" data-index="1"></span>
+              <span class="titik" data-index="2"></span>
+            </div>
+            <button class="nav-arrow next-arrow">❯</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Halaman 3 End -->
+    <!--icons-->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Javascript -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
